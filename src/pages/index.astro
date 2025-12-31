@@ -1,0 +1,15 @@
+---
+const posts = await Astro.glob('../content/*.md');
+const post = posts[0];
+const { content, frontmatter } = await post.render();
+---
+<html>
+  <head>
+    <title>{frontmatter.title}</title>
+  </head>
+  <body>
+    <h1>{frontmatter.title}</h1>
+    <div>{content}</div>
+    <a href="/admin/">Admin</a>
+  </body>
+</html>
